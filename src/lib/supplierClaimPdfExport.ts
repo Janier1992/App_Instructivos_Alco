@@ -30,6 +30,8 @@ const MARGIN = 15;
 const BODY_TOP = 44;
 const BOTTOM_LIMIT = 280;
 const LINE_H = 4.7;
+/** Alto máximo de cada foto (mm): en pareja, cada una llena su mitad del ancho; sola, ocupa el 85 % del ancho. */
+const PHOTO_MAX_H = 125;
 
 class ReportWriter {
   y = BODY_TOP;
@@ -188,13 +190,16 @@ class ReportWriter {
     this.y += 1.5;
   }
 
-  /** Fotos en filas de hasta 2, conservando proporción, con su comentario debajo. */
+  /**
+   * Fotos en filas de 2 que ocupan casi todo el ancho de la hoja, conservando proporción, con su comentario debajo.
+   * El tope de altura deja crecer también las fotos verticales del celular, para que el defecto se distinga bien.
+   */
   images(images: LoadedImage[]) {
-    const gap = 3;
+    const gap = 2;
     const captionLineH = 4;
     const perRow = images.length === 1 ? 1 : 2;
-    const maxH = 80;
-    const cellW = perRow === 1 ? this.contentW * 0.6 : (this.contentW - gap) / 2;
+    const maxH = PHOTO_MAX_H;
+    const cellW = perRow === 1 ? this.contentW * 0.85 : (this.contentW - gap) / 2;
 
     for (let i = 0; i < images.length; i += perRow) {
       const row = images.slice(i, i + perRow);

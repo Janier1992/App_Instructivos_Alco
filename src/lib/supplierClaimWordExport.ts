@@ -46,8 +46,10 @@ const THIN = { style: BorderStyle.SINGLE, size: 4, color: '969696' };
 const CELL_BORDERS = { top: THIN, bottom: THIN, left: THIN, right: THIN };
 const NO_BORDER = { style: BorderStyle.NONE, size: 0, color: 'FFFFFF' };
 const NO_BORDERS = { top: NO_BORDER, bottom: NO_BORDER, left: NO_BORDER, right: NO_BORDER };
-const MAX_IMAGE_WIDTH_PX = 330;
-const MAX_IMAGE_HEIGHT_PX = 260;
+/** Cada foto llena casi todo su medio ancho de la hoja (dos por fila) y puede ser alta, para que el defecto se distinga bien. */
+const PAIR_IMAGE_WIDTH_PX = 304;
+const SINGLE_IMAGE_WIDTH_PX = 560;
+const MAX_IMAGE_HEIGHT_PX = 430;
 
 const run = (text: string, opts: { bold?: boolean; color?: string; size?: number } = {}) =>
   new TextRun({ text, font: FONT, size: opts.size ?? BODY_SIZE, bold: opts.bold, color: opts.color });
@@ -86,7 +88,7 @@ function sectionBar(title: string): Paragraph {
 }
 
 function imageRun(img: LoadedImage, maxWidthPx: number): ImageRun {
-  const scale = Math.min(maxWidthPx / img.w, MAX_IMAGE_HEIGHT_PX / img.h, 1);
+  const scale = Math.min(maxWidthPx / img.w, MAX_IMAGE_HEIGHT_PX / img.h);
   return new ImageRun({
     type: img.format === 'PNG' ? 'png' : 'jpg',
     data: img.bytes,
@@ -98,7 +100,7 @@ function imageRun(img: LoadedImage, maxWidthPx: number): ImageRun {
 function imageRows(images: LoadedImage[]): (Paragraph | Table)[] {
   const blocks: (Paragraph | Table)[] = [];
   const perRow = images.length === 1 ? 1 : 2;
-  const maxWidthPx = perRow === 1 ? 400 : 300;
+  const maxWidthPx = perRow === 1 ? SINGLE_IMAGE_WIDTH_PX : PAIR_IMAGE_WIDTH_PX;
   const colW = Math.floor(PAGE_CONTENT_DXA / perRow);
 
   for (let i = 0; i < images.length; i += perRow) {
